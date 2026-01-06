@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        const choices = ["Rock", "Paper", "Scissors"];
+        function getComputerChoice() {
+            let n = Math.floor(Math.random() * 3);
+            return n;
+        }
+        function getHumanChoice() {
+            let response = prompt("Rock, Paper, or Scissors?");
+            response = (response.slice(0, 1)).toUpperCase() + (response.slice(1, response.length)).toLowerCase();
+            for (let i = 0; i < 3; i++) {
+                if (choices[i] === response) {
+                    return i;
+                }
+            }
+        }
+        function playGame() {
+            let humanScore = 0, computerScore = 0;
+            for (let i = 0; i < 5; i++) {
+                playRound(getHumanChoice(), getComputerChoice());
+            }
+            function playRound(humanChoice, computerChoice) {
+                if (humanChoice === (computerChoice + 1) % 3) {
+                    humanScore++;
+                    console.log(`You win! ${choices[humanChoice]} beats ${choices[computerChoice]}! `);
+                } else if (humanChoice === (computerChoice - 1) % 3) {
+                    computerScore++;
+                    console.log(`You lose! ${choices[computerChoice]} beats ${choices[humanChoice]}! `);
+                } else {
+                    console.log(`Tie! You both played ${choices[humanChoice]}. `);
+                }
+            }
+            console.log(`Your final score: ${humanScore}. Your opponent's final score: ${computerScore}. `)
+        }
+        playGame();
+    </script>
+</body>
+</html>
